@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruobin Wu — UI/UX Design Portfolio</title>
+<meta name="claude:search" content="A personal UI/UX design portfolio website for an informatics graduate student. Visitors scroll through a capstone and four case studies, open wide project boards in a full-screen viewer, and find an about section, skills list, resume and contact links. Warm cream single-page layout with a serif display face, maroon buttons and orange accents, similar to a designer’s case-study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7EF; --surface:#FFFFFF; --band:#F3E9DA; --ink:#3A2418; --muted:#7A6557; --line:#E8DCCB;
+  --accent:#954343; --accent-soft:#F6E3E1; --on-accent:#FFFFFF; --warm:#C9521F; --warm-soft:#FBE8DC; --todo:#FFF1B8; --todo-ink:#5A4300;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1C1512; --surface:#241B17; --band:#2A201B; --ink:#F3E9DD; --muted:#BDA898; --line:#3D2F27;
+    --accent:#E79A8F; --accent-soft:#3A2220; --on-accent:#2A1210; --warm:#F2925F; --warm-soft:#3A241A; --todo:#4A3D0E; --todo-ink:#FFE69A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1C1512; --surface:#241B17; --band:#2A201B; --ink:#F3E9DD; --muted:#BDA898; --line:#3D2F27;
+    --accent:#E79A8F; --accent-soft:#3A2220; --on-accent:#2A1210; --warm:#F2925F; --warm-soft:#3A241A; --todo:#4A3D0E; --todo-ink:#FFE69A;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3","Source Sans Pro","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:6px;z-index:50}
+.skip:focus{left:12px}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.mark{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:clamp(12px,3vw,28px);list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+nav a.cv{color:var(--accent)}
+
+/* hero */
+.hero{padding-top:clamp(56px,10vw,120px);padding-bottom:clamp(40px,6vw,72px)}
+.hero .where{color:var(--muted);margin-bottom:18px;font-weight:500}
+.hero h1{font-size:clamp(3.2rem,11vw,8.5rem);font-weight:700;letter-spacing:-.025em;line-height:.95}
+.hero .lede{font-size:clamp(1.15rem,2.2vw,1.45rem);max-width:none;margin:28px 0 32px;line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btns{gap:27px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+
+/* index */
+.work-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:22px;margin-bottom:28px}
+.work-head h2{font-size:clamp(2rem,4.5vw,3rem)}
+.work-head p{margin:0;color:var(--muted)}
+.index{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none;margin:0 0 clamp(56px,8vw,96px);padding:0}
+.index a{display:block;text-decoration:none;color:var(--ink)}
+.index .thumb{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--band);border:1px solid var(--line)}
+.index img{width:100%;height:100%;object-fit:cover;object-position:left center;transition:transform .35s ease}
+.index a:hover img{transform:scale(1.04)}
+.index .thumb.cap{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:var(--accent);color:var(--on-accent);border:0}
+.index .thumb.cap span{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.6rem;line-height:1}
+.index .thumb.cap small{font-size:.85rem;opacity:.85;margin-top:8px}
+.index b{display:block;margin-top:10px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.05rem}
+.index em{font-style:normal;color:var(--muted);font-size:.88rem}
+@media (max-width:860px){.index{grid-template-columns:repeat(2,1fr)}.index li:first-child{grid-column:1/-1}.index li:first-child .thumb{aspect-ratio:16/7}}
+
+/* project */
+.project{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.project .kind{color:var(--accent);font-weight:600;margin-bottom:12px}
+.project h3{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:700;letter-spacing:-.02em}
+.project .intro{font-size:1.2rem;max-width:none;margin:18px 0 28px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 32px}
+.facts div{padding:14px 16px 14px 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:.85rem}
+.facts dd{margin:2px 0 0;font-weight:600;font-size:.98rem}
+@media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.insight{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,36px);align-items:center;background:var(--warm-soft);border-radius:14px;padding:clamp(20px,3vw,32px);margin:0 0 36px}
+.insight .num{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.2rem);color:var(--warm);line-height:1;letter-spacing:-.02em}
+.insight h4{font-size:1.35rem;margin-bottom:6px}
+.insight p{margin:0;max-width:60ch}
+@media (max-width:560px){.insight{grid-template-columns:1fr}}
+
+/* filmstrip */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin:0 0 8px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(86%,900px);margin:0;scroll-snap-align:start}
+.strip button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.strip button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.strip img{width:100%;aspect-ratio:2600/920;object-fit:cover}
+.strip figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.strip-note{font-size:.85rem;color:var(--muted);margin-bottom:36px}
+.shot{margin:0 0 32px;max-width:900px}
+.cap-media{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin:0 0 36px}
+.cap-media .shot{margin:0;max-width:none}
+.cap-media .feature-list{margin:0}
+@media (max-width:860px){.cap-media{grid-template-columns:1fr}}
+.shot button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.shot button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.cols h4{font-size:1.25rem;margin-bottom:10px}
+.cols section p,.cols section li{max-width:62ch}
+.cols ul{padding-left:1.1em;margin:0 0 1em}
+.cols li{margin-bottom:.45em}
+.cols .skills,.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 0}
+.skills li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem;margin:0}
+.reflect{border-left:3px solid var(--accent);padding-left:18px}
+.back{display:inline-block;margin-top:28px;font-weight:600;font-size:.95rem}
+mark.todo{background:var(--todo);color:var(--todo-ink);padding:1px 4px;border-radius:3px}
+
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:4px 0 16px}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+td.n{font-variant-numeric:tabular-nums;font-weight:600}
+
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 36px;padding:0;list-style:none}
+@media (max-width:560px){.feature-list{grid-template-columns:1fr}}
+.feature-list li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.feature-list b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.05rem;margin-bottom:4px}
+.feature-list span{color:var(--muted);font-size:.93rem}
+
+/* more work */
+.more{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.more h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.more>.wrap>p{color:var(--muted);max-width:60ch}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+@media (max-width:760px){.more-grid{grid-template-columns:1fr}}
+.more-grid button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;aspect-ratio:3/2;border:1px solid var(--line)}
+.more-grid button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.more-grid img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.more-grid h3{font-size:1.2rem;margin:12px 0 4px}
+.more-grid p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* about */
+.about{background:var(--band);padding:clamp(56px,8vw,100px) 0}
+.about .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,72px)}
+@media (max-width:860px){.about .grid{grid-template-columns:1fr}}
+.about h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:20px}
+.about p{max-width:none}
+.skillset dt{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.05rem;margin-top:18px}
+.skillset dt:first-child{margin-top:0}
+.skillset dd{margin:4px 0 0;color:var(--muted)}
+.edu{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.edu p{margin:0 0 10px;font-size:.97rem}
+
+/* contact */
+footer{padding:clamp(56px,8vw,100px) 0 48px}
+footer h2{font-size:clamp(2.4rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;max-width:none;margin-bottom:28px}
+footer .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-weight:600;font-size:1.05rem}
+footer small{display:block;margin-top:56px;color:var(--muted)}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,2200px);max-height:92vh;width:100%}
+dialog.lb::backdrop{background:rgba(8,10,16,.88)}
+.lb-inner{position:relative;overflow:auto;max-height:92vh;border-radius:8px;background:#fff}
+.lb-inner img{width:100%;height:auto}
+.lb-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:2;background:#fff;color:#111;border:0;border-radius:999px;padding:10px 16px;font:600 .95rem "Source Sans 3","Source Sans Pro",sans-serif;cursor:pointer}
+.lb-cap{color:#fff;text-align:center;margin-top:10px;font-size:.92rem}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Ruobin Wu, back to top">RW.</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="cv" href="resume.pdf" target="_blank" rel="noopener" data-resume>Resume ↗</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="where">Northeastern University / MPS in Informatics, Human-Centered Informatics</p>
+  <h1>Ruobin Wu</h1>
+  <p class="lede">I’m a UI/UX designer in Boston with a background in merchandising. I turn messy workflows and crowded shopping pages into interfaces people can find their way through.</p>
+  <div class="btns">
+    <a class="btn solid" href="#work">See my work ↓</a>
+    <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener" data-resume>View resume ↗</a>
+  </div>
+</section>
+
+<section class="wrap" id="work" aria-labelledby="work-title">
+  <div class="work-head">
+    <h2 id="work-title">Selected work</h2>
+    <p>A capstone and four case studies</p>
+  </div>
+  <ul class="index">
+    <li><a href="#capstone"><div class="thumb"><img src="images/chatboy-1.jpg" alt="ChatBoy V15 introduction screen" style="object-position:top left"></div><b>ChatBoy</b><em>Capstone redesign and testing</em></a></li>
+    <li><a href="#partake"><div class="thumb"><img src="images/partake-cover.jpg" alt="Partake redesign shown on a laptop and phone"></div><b>Partake</b><em>E-commerce redesign</em></a></li>
+    <li><a href="#slp"><div class="thumb"><img src="images/slp-cover.jpg" alt="Speech-Language Pathologist Interface title board"></div><b>SLP Workflow</b><em>Web platform</em></a></li>
+    <li><a href="#xuu"><div class="thumb"><img src="images/xuu-cover.jpg" alt="Xuu app screens on tilted phones"></div><b>Xuu</b><em>Mobile app</em></a></li>
+    <li><a href="#noops"><div class="thumb"><img src="images/noops-cover.jpg" alt="NoOops shown on desktop, tablet and phone"></div><b>NoOops</b><em>App and merchant tool</em></a></li>
+  </ul>
+</section>
+
+<!-- CAPSTONE -->
+<article class="project" id="capstone" aria-labelledby="cap-title">
+  <div class="wrap">
+    <p class="kind">Featured capstone / UI/UX redesign and user testing</p>
+    <h3 id="cap-title">ChatBoy</h3>
+    <p class="intro">ChatBoy is a reading test. Participants read a short story, predict how it unfolds, highlight passages that stood out and explain why, in writing or as a voice note. For our sponsor, the Feminine Intelligence Agency, our team redesigned the experience and tested it with real readers; a second team built the scoring system.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UI designer, testing and feedback lead</dd></div>
+      <div><dt>Team</dt><dd>3-person team, sponsored by the Feminine Intelligence Agency</dd></div>
+      <div><dt>Timeline</dt><dd>Sep–Dec 2026</dd></div>
+      <div><dt>Course</dt><dd>ITC 6980 Informatics Capstone</dd></div>
+    </dl>
+
+    <div class="insight">
+      <div class="num">3 of 5</div>
+      <div>
+        <h4>readers needed help after selecting text</h4>
+        <p>In our November test, most problems clustered at one moment: a reader had highlighted a passage and didn’t know what to write next. Examples could steer readers toward certain details, so the team added neutral prompts to the selected text instead.</p>
+      </div>
+    </div>
+
+    <div class="cap-media">
+    <figure class="shot">
+      <button type="button" data-full="images/chatboy-1.jpg" data-cap="ChatBoy V15, step 1 of 4: why readers are asked to read a story"><img src="images/chatboy-1.jpg" alt="ChatBoy V15 introduction screen explaining social discernment and the three steps of the test" loading="lazy"></button>
+      <figcaption>Step 1 of 4 in V15. Readers learn why they’re reading a story, what they’ll do and that they can stop at any point.</figcaption>
+    </figure>
+
+    <div class="cap-side">
+    <div class="btns" style="margin-bottom:20px">
+      <a class="btn solid" href="https://dishabhayani.github.io/dataCollectionForm/versions/V15.html" target="_blank" rel="noopener">Open the V15 prototype ↗</a>
+    </div>
+
+    <ul class="feature-list" aria-label="What the final prototype does">
+      <li><b>Predict</b><span>Readers say how they expect the story to develop, then add more later in a matching text box.</span></li>
+      <li><b>Highlight</b><span>Readers select whole phrases they noticed. I designed this feature.</span></li>
+      <li><b>Explain</b><span>A neutral prompt asks why each highlight stood out, typed or as a voice note.</span></li>
+      <li><b>Session data</b><span>Time spent and responses save to a Google Sheet for scoring.</span></li>
+    </ul>
+    </div>
+    </div>
+
+    <div class="cols">
+      <section>
+        <h4>What I did</h4>
+        <ul>
+          <li>Tested the first version of ChatBoy in September and turned what users struggled with into our first design proposal for the sponsor.</li>
+          <li>After each sponsor and professor meeting, sorted feedback into required changes and suggestions, then drafted the week’s plan: what to fix first, who owns it and what to demo.</li>
+          <li>Updated the UI and logic every week so we could show working pages at each meeting, focusing on the highlighting feature.</li>
+          <li>Recorded participants’ actions and reactions in our redesign test, which my teammate Disha moderated, and analyzed where they got stuck.</li>
+          <li>Built the final presentation’s story, then reworked the slides around video walkthroughs of the user flow after rehearsal.</li>
+        </ul>
+        <h4>Skills demonstrated</h4>
+        <ul class="skills">
+          <li>UI design</li><li>Usability testing</li><li>Stakeholder feedback synthesis</li><li>Weekly iteration planning</li><li>Presentation design</li>
+        </ul>
+      </section>
+      <section class="reflect">
+        <h4>What I learned</h4>
+        <p>My early meeting notes recorded the discussion but not the decision, so teammates had to work out the next steps themselves. I started putting two or three action items at the top of every summary, and our Monday meetings became far more productive.</p>
+        <p>Testing with five people taught me to report what I saw, such as “three out of five participants needed help,” rather than claiming what users prefer.</p>
+        <p>Next time, I’d share my weekly plan as an editable draft from the start. It was always better after teammates pushed back on it.</p>
+      </section>
+    </div>
+    <a class="back" href="#work">Back to project list ↑</a>
+  </div>
+</article>
+
+<!-- PARTAKE -->
+<article class="project" id="partake" aria-labelledby="partake-title">
+  <div class="wrap">
+    <p class="kind">E-commerce redesign / Website and mobile</p>
+    <h3 id="partake-title">Partake</h3>
+    <p class="intro">Partake makes snacks free of the top 9 allergens. I redesigned its website so shoppers with food allergies can confirm a product is safe before they read anything else.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UI/UX designer</dd></div>
+      <div><dt>Team</dt><dd>Individual project</dd></div>
+      <div><dt>Timeline</dt><dd>Apr–Jun 2026</dd></div>
+      <div><dt>Scope</dt><dd>6 pages, desktop and mobile</dd></div>
+    </dl>
+
+    <div class="insight">
+      <div class="num">50%</div>
+      <div>
+        <h4>Designing for the most careful reader first</h4>
+        <p>I weighted the audience at 50% food-allergy shoppers, 25% lifestyle dieters and 25% conscious consumers. Allergy shoppers read every label, so the “Gluten-free, Vegan, Non-GMO” tag sits above the headline and allergens appear as a grid of icons.</p>
+      </div>
+    </div>
+
+    <div class="strip" role="list" aria-label="Partake project boards">
+      <figure role="listitem"><button type="button" data-full="images/partake-1.jpg" data-cap="Brand discovery, value proposition and target audience"><img src="images/partake-1.jpg" alt="Board with brand discovery, UVP and three audience segments" loading="lazy"></button><figcaption>Brand discovery and audience</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/partake-2.jpg" data-cap="Wireframes for the Home and Product pages, with content order explained"><img src="images/partake-2.jpg" alt="Home and Product page wireframes for desktop and mobile" loading="lazy"></button><figcaption>Wireframes and content order</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/partake-3.jpg" data-cap="Visual guide and before/after design decisions"><img src="images/partake-3.jpg" alt="Type scale, colour palette and before and after design decisions" loading="lazy"></button><figcaption>Visual guide and key decisions</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/partake-4.jpg" data-cap="Final Home and Product pages, desktop and mobile"><img src="images/partake-4.jpg" alt="Final Home and Product page designs" loading="lazy"></button><figcaption>Home and Product pages</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/partake-5.jpg" data-cap="Final Product Detail and Learn pages, desktop and mobile"><img src="images/partake-5.jpg" alt="Final Product Detail and Learn page designs" loading="lazy"></button><figcaption>Product Detail and Learn pages</figcaption></figure>
+    </div>
+    <p class="strip-note">Scroll sideways for more. Select a board to see it full size.</p>
+
+    <div class="cols">
+      <section>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built a new sitemap and navigation so product categories and the educational Learn content are one click away.</li>
+          <li>Ordered every page around how a first-time visitor decides. On the Home page, products come before the brand story, so people care about the snacks before they’re asked to read about the company.</li>
+          <li>Limited orange to buttons such as Add to Cart and Shop Now, and moved product photos onto white cards so they no longer blend into dark backgrounds.</li>
+          <li>Designed responsive layouts for Home, Product Listing, Product Detail, Learn, About and Help.</li>
+        </ul>
+        <h4>Skills demonstrated</h4>
+        <ul class="skills">
+          <li>Information architecture</li><li>Audience analysis</li><li>Wireframing</li><li>Responsive design</li><li>Visual design system</li>
+        </ul>
+      </section>
+      <section class="reflect">
+        <h4>What I learned</h4>
+        <p>The biggest lesson was that content order is a design decision. Mapping each page as a sequence, such as hero, social proof, products, story, safety, then reviews, showed that a founder story placed first would likely be skipped. Placed after the products, it builds on interest the visitor already has.</p>
+        <p>I didn’t test this redesign with shoppers who have food allergies. That’s what I’d do next, starting with whether they can confirm a snack is safe from the product card alone.</p>
+      </section>
+    </div>
+    <a class="back" href="#work">Back to project list ↑</a>
+  </div>
+</article>
+
+<!-- SLP -->
+<article class="project" id="slp" aria-labelledby="slp-title">
+  <div class="wrap">
+    <p class="kind">Workflow platform / Usability and Human Interaction</p>
+    <h3 id="slp-title">SLP Workflow System</h3>
+    <p class="intro">School-based speech-language pathologists often split their week across several schools. Our team designed one web platform for their schedules, sessions, student records and IEP paperwork.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UI/UX designer</dd></div>
+      <div><dt>Team</dt><dd>The SLP Interface Group</dd></div>
+      <div><dt>Timeline</dt><dd>Jan–Mar 2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude Artifacts</dd></div>
+    </dl>
+
+    <div class="insight">
+      <div class="num">≈55</div>
+      <div>
+        <h4>Students on one clinician’s caseload</h4>
+        <p>Our persona, Emily, sees about 55 students across 3 schools. Her problem isn’t a lack of tools. It’s that recording data competes with the therapy itself, so the session screen had to work in a few taps.</p>
+      </div>
+    </div>
+
+    <div class="strip" role="list" aria-label="SLP project boards">
+      <figure role="listitem"><button type="button" data-full="images/slp-1.jpg" data-cap="Research themes and problem statements"><img src="images/slp-1.jpg" alt="Board with four research themes and four problem statements" loading="lazy"></button><figcaption>Research framework</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/slp-2.jpg" data-cap="Before, during and after session workflow, and the full user flow"><img src="images/slp-2.jpg" alt="System design and user flow diagram" loading="lazy"></button><figcaption>System design and user flow</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/slp-3.jpg" data-cap="TAM, SAM and SOM, industry data and competitive analysis"><img src="images/slp-3.jpg" alt="Market sizing circles and a competitor comparison matrix" loading="lazy"></button><figcaption>Market and competitors</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/slp-4.jpg" data-cap="Persona, empathy map and interview plan"><img src="images/slp-4.jpg" alt="Persona Emily Carter, empathy map and interview question matrix" loading="lazy"></button><figcaption>Persona and research plan</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/slp-5.jpg" data-cap="MVP features and wireframes"><img src="images/slp-5.jpg" alt="Prioritized MVP features and four wireframe screens" loading="lazy"></button><figcaption>MVP features and wireframes</figcaption></figure>
+    </div>
+    <p class="strip-note">Scroll sideways for more. Select a board to see it full size. <a href="https://claude.ai/public/artifacts/757cc8a0-50bf-4372-a5e5-f55519a5cac4" target="_blank" rel="noopener">Open the interactive mock-up ↗</a></p>
+
+    <div class="cols">
+      <section>
+        <h4>What I did</h4>
+        <ul>
+          <li>Organized the information architecture and user flow so an SLP can move from the dashboard to a session, then documentation, then back without hunting.</li>
+          <li>Designed the dashboard, session log, student profile and progress report screens, covering attendance, IEP minutes and upcoming IEP deadlines.</li>
+          <li>Prioritized features into must-have and should-have, so the prototype focused on daily sessions and attendance logging first.</li>
+          <li>Used Claude Artifacts to try several layouts quickly, then refined the strongest ones.</li>
+        </ul>
+        <h4>Skills demonstrated</h4>
+        <ul class="skills">
+          <li>User flows</li><li>Persona development</li><li>Research planning</li><li>Market sizing</li><li>AI-assisted prototyping</li>
+        </ul>
+      </section>
+      <section class="reflect">
+        <h4>What I learned</h4>
+        <p>We wrote our interview guide before talking to any SLPs, so our persona is built on desk research and hypotheses rather than findings. Labeling that clearly on our boards kept us honest about what we knew and what we were guessing.</p>
+        <p>The market work changed the scope. No competitor we compared combined school-district support, IEP tracking and session notes, which is why multi-school switching became a core feature instead of an extra.</p>
+      </section>
+    </div>
+    <a class="back" href="#work">Back to project list ↑</a>
+  </div>
+</article>
+
+<!-- XUU -->
+<article class="project" id="xuu" aria-labelledby="xuu-title">
+  <div class="wrap">
+    <p class="kind">Mobile app / UX and UI design</p>
+    <h3 id="xuu-title">Xuu 叙·叙</h3>
+    <p class="intro">An app for sharing and finding “first-time” experiences, like a first visa application or a first week as a new parent, without wading through ads. Readers can filter by background and share anonymously.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UX/UI designer</dd></div>
+      <div><dt>Research</dt><dd>110 survey responses, 3 interviews</dd></div>
+      <div><dt>Testing</dt><dd>Tree test, 5 tasks</dd></div>
+      <div><dt>Platform</dt><dd>Mobile app</dd></div>
+    </dl>
+
+    <div class="insight">
+      <div class="num">65.45%</div>
+      <div>
+        <h4>of people said search results felt like ads</h4>
+        <p>In my survey, most people looked up others’ experiences before trying something new, but about two-thirds kept landing on sponsored posts. Meanwhile 90.73% said they’d be willing to record their own first experience if privacy and clarity weren’t a concern.</p>
+      </div>
+    </div>
+
+    <div class="strip" role="list" aria-label="Xuu project boards">
+      <figure role="listitem"><button type="button" data-full="images/xuu-1.jpg" data-cap="Desk research, questionnaire and interviews"><img src="images/xuu-1.jpg" alt="Research board with survey charts and interview quotes" loading="lazy"></button><figcaption>Desk research and survey</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/xuu-2.jpg" data-cap="Journey map, SWOT and positioning map"><img src="images/xuu-2.jpg" alt="Journey map, SWOT analysis and position map" loading="lazy"></button><figcaption>Journey map and positioning</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/xuu-3.jpg" data-cap="Information architecture, tree testing, user flow and low-fidelity screens"><img src="images/xuu-3.jpg" alt="Information architecture, tree test results, user flow and low-fi wireframes" loading="lazy"></button><figcaption>IA and tree testing</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/xuu-4.jpg" data-cap="High-fidelity screens and visual style"><img src="images/xuu-4.jpg" alt="High-fidelity app screens with colour and type system" loading="lazy"></button><figcaption>High-fidelity design</figcaption></figure>
+    </div>
+    <p class="strip-note">Scroll sideways for more. Select a board to see it full size. <a href="https://youtu.be/pMmXoElTyQ0" target="_blank" rel="noopener">Watch the demo video ↗</a></p>
+
+    <div class="cols">
+      <section>
+        <h4>Tree test results</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Task</th><th>Success</th><th>Directness</th></tr></thead>
+          <tbody>
+            <tr><td>Find and like a study post</td><td class="n">71%</td><td class="n">57%</td></tr>
+            <tr><td>Share a growth record anonymously</td><td class="n">68%</td><td class="n">65%</td></tr>
+            <tr><td>Share an experience with your name</td><td class="n">86%</td><td class="n">86%</td></tr>
+            <tr><td>Find a saved post</td><td class="n">86%</td><td class="n">86%</td></tr>
+            <tr><td>Redeem a chat background</td><td class="n">65%</td><td class="n">60%</td></tr>
+          </tbody>
+        </table></div>
+        <h4>Skills demonstrated</h4>
+        <ul class="skills">
+          <li>Survey design</li><li>Journey mapping</li><li>Competitive analysis</li><li>Tree testing</li><li>High-fidelity UI</li>
+        </ul>
+      </section>
+      <section class="reflect">
+        <h4>What I learned</h4>
+        <p>The two weakest tasks both involved features no other app has. Testers went looking where similar features live in apps they already use. A new concept needs a short in-app guide, not just a clean menu, so I added one for those two flows.</p>
+        <p>Anonymous sharing came straight from the survey: people wanted to help others but worried about privacy. So choosing anonymous or public is part of the posting flow itself.</p>
+      </section>
+    </div>
+    <a class="back" href="#work">Back to project list ↑</a>
+  </div>
+</article>
+
+<!-- NOOPS -->
+<article class="project" id="noops" aria-labelledby="noops-title">
+  <div class="wrap">
+    <p class="kind">App and merchant tool / UX and UI design</p>
+    <h3 id="noops-title">NoOops</h3>
+    <p class="intro">Online clothing returns create waste, and most of them come down to fit. NoOops helps merchants publish better size data and helps shoppers pick the right size before they order.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>UX/UI designer</dd></div>
+      <div><dt>Users</dt><dd>Shoppers and merchants</dd></div>
+      <div><dt>Platforms</dt><dd>Mobile app and website</dd></div>
+      <div><dt>Focus</dt><dd>Reducing return waste</dd></div>
+    </dl>
+
+    <div class="insight">
+      <div class="num">67.6%</div>
+      <div>
+        <h4>of online clothing returns were about size</h4>
+        <p>In the return data I gathered, 39.0% of returns were because an item was too small and 28.6% because it was too large. Style changes and quality issues together made up the rest.</p>
+      </div>
+    </div>
+
+    <div class="strip" role="list" aria-label="NoOops project boards">
+      <figure role="listitem"><button type="button" data-full="images/noops-1.jpg" data-cap="Interviews, journey map and research summary"><img src="images/noops-1.jpg" alt="Interview quotes and a shopper journey map" loading="lazy"></button><figcaption>Interviews and journey map</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/noops-2.jpg" data-cap="Merchant and shopper problems, solutions and user flows"><img src="images/noops-2.jpg" alt="Problem breakdown and two user flows" loading="lazy"></button><figcaption>Problems and user flows</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/noops-3.jpg" data-cap="Low-fidelity screens, visual design and high-fidelity app"><img src="images/noops-3.jpg" alt="Low-fi wireframes, colour system and high-fi app screens" loading="lazy"></button><figcaption>Shopper app</figcaption></figure>
+      <figure role="listitem"><button type="button" data-full="images/noops-4.jpg" data-cap="Merchant upload tool, low and high fidelity"><img src="images/noops-4.jpg" alt="Merchant website screens for uploading size charts" loading="lazy"></button><figcaption>Merchant upload tool</figcaption></figure>
+    </div>
+    <p class="strip-note">Scroll sideways for more. Select a board to see it full size.</p>
+
+    <div class="cols">
+      <section>
+        <h4>What I did</h4>
+        <ul>
+          <li>Split the problem by user: merchants don’t provide enough size detail, and shoppers often don’t know their own measurements and can’t try clothes on.</li>
+          <li>For merchants, designed an upload flow where they enter a size chart, highlight the key measurements and check details that AI reads from product photos.</li>
+          <li>For shoppers, designed a size profile built from front, side and back photos or typed measurements, which then suggests a size and outfit tips.</li>
+        </ul>
+        <h4>Skills demonstrated</h4>
+        <ul class="skills">
+          <li>Desk research</li><li>Interviews</li><li>Two-sided user flows</li><li>Mobile and web UI</li><li>AI feature design</li>
+        </ul>
+      </section>
+      <section class="reflect">
+        <h4>What I learned</h4>
+        <p>Interviewees kept pointing to product pages that listed S, M, L and nothing else. That taught me a shopper problem can start on the seller’s side, so the solution had to serve merchants too.</p>
+        <p>The photo-scan feature asks shoppers for a lot of trust. If I revisited it, I’d test how many people are willing to upload body photos at all, and make typed measurements the default path.</p>
+      </section>
+    </div>
+    <a class="back" href="#work">Back to project list ↑</a>
+  </div>
+</article>
+
+<!-- MORE -->
+<section class="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 id="more-title">Earlier work</h2>
+    <p>Projects from my design background, before I focused on digital products.</p>
+    <div class="more-grid">
+      <div>
+        <button type="button" data-full="images/pettime-cover.jpg" data-cap="Pettime, service design"><img src="images/pettime-cover.jpg" alt="Wooden model of a community pet park" loading="lazy"></button>
+        <h3>Pettime</h3>
+        <p>Service design for a neighborhood pet park in Chengdu, with a service blueprint and a physical model.</p>
+      </div>
+      <div>
+        <button type="button" data-full="images/treasure-cover.jpg" data-cap="Treasure Hunt: Banknote Adventure, game design"><img src="images/treasure-cover.jpg" alt="Board game pieces for Treasure Hunt: Banknote Adventure" loading="lazy"></button>
+        <h3>Treasure Hunt: Banknote Adventure</h3>
+        <p>An educational board game that teaches children aged 6 to 10 about banknotes and their history.</p>
+      </div>
+      <div>
+        <button type="button" data-full="images/marks-cover.jpg" data-cap="Marks and Imprints, installation art"><img src="images/marks-cover.jpg" alt="Fingerprint line drawing for Marks and Imprints" loading="lazy"></button>
+        <h3>Marks and Imprints</h3>
+        <p>An installation that rebuilds fingerprint patterns in clay, paper and mirror film on layered acrylic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="about-title">About me</h2>
+      <p>I studied merchandising management at Oregon State University, where I spent a lot of time thinking about why people buy one thing and walk past another. Working on store layouts and consumer behavior led me to the screens where most shopping now happens.</p>
+      <p>After graduating, I worked as a UI design assistant on digital twin interfaces for a railway station and an expressway, then as a UI/UX designer on a global product trading platform. Both jobs showed me how much an interface depends on how its information is organized. That’s why I chose Northeastern’s MPS in Informatics, with a concentration in human-centered informatics.</p>
+      <p>I’m looking for UI/UX design roles in the U.S., especially on teams building e-commerce or workflow tools, where clear structure saves people real time.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn solid" href="resume.pdf" target="_blank" rel="noopener" data-resume>Download my resume ↓</a></div>
+      <div class="edu">
+        <p><strong>Northeastern University</strong>, MPS in Informatics, 2025–present. GPA 3.94</p>
+        <p><strong>Oregon State University</strong>, BS in Merchandising Management, minor in Organizational Leadership, 2019–2023</p>
+        <p><strong>CPS Leaders and Scholars Award</strong>, College of Professional Studies, Northeastern University</p>
+      </div>
+    </div>
+    <dl class="skillset" aria-label="Skills">
+      <dt>Design</dt><dd>User flows, information architecture, wireframing, interface design, responsive and accessible web design</dd>
+      <dt>Research</dt><dd>User research, competitive analysis, personas, target audience analysis, usability testing</dd>
+      <dt>Prototyping</dt><dd>Low- to high-fidelity and interactive prototypes, AI-assisted concept generation</dd>
+      <dt>Tools</dt><dd>Figma, Adobe Creative Suite, HTML/CSS, Claude Artifacts</dd>
+      <dt>Collaboration</dt><dd>Cross-functional teamwork, client and stakeholder presentations, explaining design rationale</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s talk about your next interface.</h2>
+    <div class="links">
+      <a href="mailto:ruobinwu0625@gmail.com">ruobinwu0625@gmail.com ↗</a>
+      <a href="https://www.linkedin.com/in/ruobin-wu0625" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="resume.pdf" target="_blank" rel="noopener" data-resume>Resume ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <small>© 2026 Ruobin Wu</small>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Project board">
+  <button class="lb-close" type="button" id="lb-close">Close ✕</button>
+  <div class="lb-inner"><img id="lb-img" src="" alt=""></div>
+  <p class="lb-cap" id="lb-cap"></p>
+</dialog>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),last=null;
+  document.querySelectorAll('[data-full]').forEach(function(b){
+    b.addEventListener('click',function(){
+      last=b; img.src=b.getAttribute('data-full');
+      var t=b.getAttribute('data-cap')||''; img.alt=t; cap.textContent=t;
+      if(lb.showModal){lb.showModal();}else{window.open(img.src,'_blank');}
+    });
+  });
+  function close(){lb.close();}
+  document.getElementById('lb-close').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  lb.addEventListener('close',function(){img.src='';if(last)last.focus();});
+})();
+
+(function(){
+  var dl=null;
+  if(window.claude&&typeof window.claude.use==='function'){
+    window.claude.use('downloads').then(function(d){dl=d;}).catch(function(){});
+  }
+  document.querySelectorAll('a[data-resume]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(!dl)return;
+      e.preventDefault();
+      fetch(a.getAttribute('href')).then(function(r){return r.blob();})
+        .then(function(b){return dl.save({filename:'Ruobin_Wu_Resume.pdf',data:b});})
+        .catch(function(){});
+    });
+  });
+})();
+</script>
+</body>
+</html>
